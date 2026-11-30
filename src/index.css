@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --color-bg: #141519;
+  --color-surface: #1d1e24;
+  --color-ink: #f4f5f8;
+  --color-muted: #9fa4b2;
+  --color-faint: #6c7180;
+  --color-line: #2b2d37;
+}
+
+html {
+  background: #141519;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #141519;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #373b49;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 50;
+  transform: translateY(-160%);
+  border: 1px solid var(--color-line);
+  background: #1d1e24;
+  color: #fff;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skill-on {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.skill-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: translateX(-120%);
+  animation: skill-sheen 6.5s ease-in-out infinite;
+}
+
+@keyframes skill-sheen {
+  0%,
+  45% {
+    transform: translateX(-120%);
+  }
+  70%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.map-land {
+  fill: #1a1b22;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 0.22;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-land.is-visited {
+  fill: #393d4c;
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-width: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pulse 3.8s ease-out infinite;
+}
+
+.map-dot {
+  fill: #e6e8ee;
+}
+
+.map-dot.is-active {
+  fill: #ffffff;
+}
+
+@keyframes map-pulse {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
